@@ -1,0 +1,58 @@
+
+print("SECURITY POLICY GOVERNANCE CHECKER")
+print("----------------------------------")
+
+policy = input("Enter the security policy document text:\n")
+
+policy = policy.lower()
+
+requirements = {
+    "Scope": ["scope", "applicability", "coverage"],
+    "Roles and Responsibilities": [
+        "roles and responsibilities",
+        "responsibilities",
+        "accountability"
+    ],
+    "Enforcement": [
+        "enforcement",
+        "compliance",
+        "disciplinary action"
+    ],
+    "Review Cycle": [
+        "review cycle",
+        "review period",
+        "annual review",
+        "periodic review"
+    ],
+    "Approval Authority": [
+        "approval authority",
+        "approved by",
+        "authorized by"
+    ]
+}
+
+missing = []
+
+print("\nSECURITY POLICY ANALYSIS")
+print("------------------------")
+
+for element, keywords in requirements.items():
+    found = any(word in policy for word in keywords)
+
+    if found:
+        print(element + " : PRESENT")
+    else:
+        print(element + " : MISSING")
+        missing.append(element)
+
+print("\nFINAL REPORT")
+print("------------")
+
+if len(missing) == 0:
+    print("All required governance elements are present.")
+else:
+    print("Missing governance elements:")
+    for item in missing:
+        print("- " + item)
+
+print("\nTotal missing elements:", len(missing))

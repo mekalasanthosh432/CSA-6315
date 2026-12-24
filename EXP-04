@@ -1,0 +1,58 @@
+
+import hashlib
+import secrets
+import base64
+
+def generate_keystream(key, nonce, length):
+    stream = b""
+    counter = 0
+    while len(stream) < length:
+        block = hashlib.sha256(
+            key + nonce + counter.to_bytes(4, "big")
+        ).digest()
+
+        stream += block
+        counter += 1
+    return stream[:length]
+def encrypt_decrypt(data, key, nonce):
+    keystream = generate_keystream(key, nonce, len(data))
+
+    result = bytes(
+        a ^ b for a, b in zip(data, keystream)
+    )
+
+    return result
+
+
+print("VPN CONFIDENTIALITY DEMONSTRATION")
+print("--------------------------------")
+
+message = input("Enter the message to send: ")
+shared_key = input("Enter the shared secret key: ")
+
+plaintext = message.encode()
+key = shared_key.encode()
+
+nonce = secrets.token_bytes(16)
+
+ciphertext = encrypt_decrypt(plaintext, key, nonce)
+
+captured_data = base64.b64encode(ciphertext).decode()
+
+print("\nSENDER SIDE")
+print("Original Message:", message)
+print("Encrypted Data:", captured_data)
+
+print("\nATTACKER SIDE")
+print("Captured Data:", captured_data)
+print("Without the shared key, the original message")
+print("cannot be directly understood.")
+
+received_data = base64.b64decode(captured_data)
+
+decrypted = encrypt_decrypt(received_data, key, nonce)
+
+print("\nRECEIVER SIDE")
+print("Decrypted Message:", decrypted.decode())
+
+print("\nVPN CONFIDENTIALITY DEMONSTRATED")

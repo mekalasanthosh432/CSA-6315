@@ -1,0 +1,29 @@
+
+def classify_report(description, audience):
+    text = (description + " " + audience).lower()
+
+    strategic = ["policy", "management", "executive",
+                 "business risk", "long-term", "government"]
+
+    tactical = ["attack pattern", "ttp", "mitre",
+                "technique", "malware family", "campaign"]
+
+    operational = ["ip address", "hash", "domain",
+                   "incident", "ioc", "alert", "analyst"]
+
+    if any(word in text for word in strategic):
+        return "Strategic Threat Intelligence"
+    elif any(word in text for word in tactical):
+        return "Tactical Threat Intelligence"
+    elif any(word in text for word in operational):
+        return "Operational Threat Intelligence"
+    else:
+        return "Category not identified"
+
+
+description = input("Enter threat intelligence report description: ")
+audience = input("Enter intended audience: ")
+
+result = classify_report(description, audience)
+
+print("\nClassification:", result)
